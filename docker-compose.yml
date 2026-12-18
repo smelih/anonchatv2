@@ -1,0 +1,13 @@
+services:
+  medyachat:
+    build: .
+    container_name: medyachat
+    restart: unless-stopped
+    ports:
+      - "5056:5000"
+    environment:
+      - ACCESS_KEY=buraya_anahtar_kelime
+      - SECRET_KEY=buraya_uzun_rastgele_bir_sifre_yaz
+      - TZ=Europe/Istanbul
+    volumes:
+      - ./data:/data
